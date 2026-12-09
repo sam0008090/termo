@@ -1,0 +1,138 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:TermoBrowser.ViewModels"
+             mc:Ignorable="d"
+             x:Class="TermoBrowser.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12"
+                    Margin="15">
+
+            <TextBlock Text="TERMO"
+                       FontSize="38"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="{Binding Greeting}"
+                       FontSize="20"
+                       HorizontalAlignment="Center"/>
+
+            <Button Content="JOGAR"
+                    Width="180"
+                    Height="45"
+                    HorizontalAlignment="Center"
+                    Command="{Binding StartGameCommand}"
+                    IsVisible="{Binding ShowStartButton}"/>
+
+            <Button Content="SAIR"
+                    Width="180"
+                    Height="45"
+                    HorizontalAlignment="Center"
+                    Command="{Binding ExitGameCommand}"
+                    IsVisible="{Binding ShowStartButton}"/>
+
+            <TextBlock Text="{Binding Message}"
+                       IsVisible="{Binding ShowExitMessage}"
+                       HorizontalAlignment="Center"
+                       TextWrapping="Wrap"/>
+
+            <StackPanel IsVisible="{Binding GameStarted}"
+                        Spacing="12">
+
+                <TextBlock Text="Descubra a palavra de 5 letras"
+                           HorizontalAlignment="Center"/>
+
+                <ItemsControl ItemsSource="{Binding BoardRows}"
+                              HorizontalAlignment="Center">
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ItemsControl ItemsSource="{Binding Tiles}">
+
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"
+                                                    Spacing="5"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="42"
+                                                Height="42"
+                                                Background="{Binding Background}"
+                                                BorderBrush="#AAAAAA"
+                                                BorderThickness="1"
+                                                CornerRadius="4">
+
+                                            <TextBlock Text="{Binding Letter}"
+                                                       Foreground="{Binding Foreground}"
+                                                       FontSize="22"
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+                <TextBox Text="{Binding Guess}"
+                         Width="220"
+                         MaxLength="5"
+                         HorizontalAlignment="Center"
+                         Watermark="Digite sua palavra"/>
+
+                <Button Content="ENVIAR PALAVRA"
+                        Command="{Binding SubmitGuessCommand}"
+                        HorizontalAlignment="Center"/>
+
+                <TextBlock Text="{Binding Message}"
+                           TextWrapping="Wrap"
+                           MaxWidth="300"
+                           HorizontalAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="5">
+
+                    <TextBlock Text="Tentativas utilizadas:"/>
+                    <TextBlock Text="{Binding AttemptsUsed}"/>
+                    <TextBlock Text="/ 6"/>
+
+                </StackPanel>
+
+                <Button Content="PRÓXIMO NÍVEL"
+                        Command="{Binding NextLevelCommand}"
+                        IsVisible="{Binding IsLevelWon}"
+                        HorizontalAlignment="Center"/>
+
+                <Button Content="TENTAR NOVAMENTE"
+                        Command="{Binding RetryLevelCommand}"
+                        IsVisible="{Binding GameOver}"
+                        HorizontalAlignment="Center"/>
+
+                <Button Content="VOLTAR AO MENU"
+                        Width="180"
+                        Height="45"
+                        HorizontalAlignment="Center"
+                        Command="{Binding ReturnToMenuCommand}"/>
+
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="TermoBrowser.Android/TermoBrowser.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="TermoBrowser.Browser/TermoBrowser.Browser.csproj" />
+  <Project Path="TermoBrowser.Desktop/TermoBrowser.Desktop.csproj" />
+  <Project Path="TermoBrowser.iOS/TermoBrowser.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="TermoBrowser/TermoBrowser.csproj" />
+</Solution>
